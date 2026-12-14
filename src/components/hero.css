@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Первый экран «Вечерний свет»
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  height: max(var(--screen), 600px);
+  overflow: clip;
+  isolation: isolate;
+  background: #0d0c0a;
+  /* размеры сцены считаем от самого экрана (cqw / cqh), а не от окна */
+  container-type: size;
+}
+
+/* Сцена = кадр фото с его пропорциями, растянутый «как cover».
+   Лампы стоят в % этого кадра, поэтому всегда попадают на светильники. */
+.hero__stage {
+  --sw: max(100cqw, 150cqh);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--sw);
+  aspect-ratio: 3 / 2;
+  translate: -50% -50%;
+}
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 34%;
+}
+.hero__dark {
+  position: absolute;
+  inset: 0;
+  background: #0b0a08;
+  opacity: 0.5;
+}
+
+.hero__lamps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.hero__lamps--tall {
+  display: none;
+}
+.lamp {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+/* Пятно тёплого света вокруг лампы (больше вниз — свет падает на столы) */
+.lamp__pool {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--sw) * 0.3 * var(--s) * var(--s));
+  aspect-ratio: 1 / 1.2;
+  translate: -50% -36%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 200, 135, 0.62),
+    rgba(240, 162, 92, 0.3) 40%,
+    rgba(200, 120, 60, 0.1) 68%,
+    transparent 100%
+  );
+}
+/* Сама нить/плафон */
+.lamp__core {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--sw) * 0.05 * var(--s));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 240, 210, 0.95),
+    rgba(255, 205, 140, 0.5) 38%,
+    transparent 100%
+  );
+}
+
+/* Затемнение под текст */
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(20, 19, 16, 0.8) 0%, rgba(20, 19, 16, 0.42) 38%, rgba(20, 19, 16, 0) 66%),
+    linear-gradient(0deg, rgba(20, 19, 16, 0.92) 0%, rgba(20, 19, 16, 0) 40%),
+    linear-gradient(180deg, rgba(20, 19, 16, 0.6) 0%, rgba(20, 19, 16, 0) 24%);
+}
+
+/* --- Текст ---------------------------------------------------------------- */
+
+.hero__content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* safe: если текст не помещается, он уходит вниз, а не наезжает на шапку */
+  justify-content: safe flex-end;
+  align-items: flex-start;
+  padding-top: calc(var(--header-h) + clamp(32px, 6cqh, 72px));
+  padding-bottom: clamp(64px, 12cqh, 140px);
+}
+.hero__eyebrow {
+  margin-bottom: clamp(18px, 2.6cqh, 30px);
+}
+
+.hero__title {
+  /* ограничиваем и шириной, и высотой экрана: на широких невысоких экранах заголовок не упирается в меню */
+  font-size: clamp(44px, min(6.3vw + 18px, 11.5cqh), 138px);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: initial;
+}
+/* «Лесенка» из трёх строк, как на развороте журнала */
+.hw {
+  display: block;
+}
+.hw:nth-child(2) {
+  padding-left: 0.9em;
+}
+.hw:nth-child(3) {
+  padding-left: 2.15em;
+}
+.hw__i {
+  display: inline-block;
+  /* запас под хвостики курсива (у, д), чтобы их не обрезало при анимации */
+  padding: 0.04em 0.08em 0.12em;
+  margin: -0.04em -0.08em -0.12em;
+}
+.hw__t {
+  --c: var(--milk);
+  --sheen: -30%;
+  color: var(--c);
+  background: linear-gradient(
+    100deg,
+    var(--c) calc(var(--sheen) - 14%),
+    #fff4dc var(--sheen),
+    var(--c) calc(var(--sheen) + 14%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hw--em .hw__t {
+  --c: var(--gold);
+  font-style: italic;
+}
+
+.hero__sub {
+  max-width: 25em;
+  margin-top: clamp(22px, 3.4cqh, 38px);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 0.8vw + 13px, 27px);
+  line-height: 1.45;
+  color: var(--milk-2);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 4.6cqh, 52px);
+}
+
+.hero__meta {
+  display: none;
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(64px, 12cqh, 140px);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--milk-3);
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--milk-3);
+}
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 46px;
+  overflow: hidden;
+  background: var(--line);
+}
+.hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 45%;
+  background: var(--gold);
+  transform: translateY(-100%);
+}
+.hero.is-in .hero__scroll-line::after,
+.hero.is-static .hero__scroll-line::after {
+  animation: heroScroll 2.4s var(--ease-io) infinite;
+}
+@keyframes heroScroll {
+  0% { transform: translateY(-100%); }
+  70%, 100% { transform: translateY(240%); }
+}
+
+@media (min-width: 1180px) {
+  .hero__meta {
+    display: flex;
+  }
+}
+
+/* --- Начальное состояние до анимации (только когда есть JS) -------------- */
+
+.js .hero:not(.is-static) .hero__dark {
+  opacity: 0.94;
+}
+.js .hero:not(.is-static) :is(.lamp__pool, .lamp__core, .hero__eyebrow, .hw__i, .hero__sub, .hero__actions > *, .hero__meta, .hero__scroll) {
+  opacity: 0;
+}
+/* после анимации снимаем слой смешивания — меньше работы при прокрутке */
+.hero.is-lit .hero__lamps {
+  will-change: auto;
+}
+
+/* --- Узкий вертикальный экран: другой кадр и другая композиция ------------ */
+
+@media (max-aspect-ratio: 5/6) {
+  .hero__stage {
+    --sw: max(100cqw, 69.71cqh);
+    aspect-ratio: 976 / 1400;
+  }
+  .hero__lamps--wide {
+    display: none;
+  }
+  .hero__lamps--tall {
+    display: block;
+  }
+  .lamp__pool {
+    width: calc(var(--sw) * 0.62 * var(--s) * var(--s));
+    translate: -50% -30%;
+  }
+  .lamp__core {
+    width: calc(var(--sw) * 0.1 * var(--s));
+  }
+  .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(20, 19, 16, 0.88) 0%, rgba(20, 19, 16, 0.6) 34%, rgba(20, 19, 16, 0) 52%),
+      linear-gradient(0deg, rgba(20, 19, 16, 0.94) 0%, rgba(20, 19, 16, 0.5) 22%, rgba(20, 19, 16, 0) 36%);
+  }
+  /* заголовок сверху, лампы посередине, кнопки внизу */
+  .hero__content {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + clamp(12px, 4cqh, 48px));
+    padding-bottom: 58px;
+  }
+  .hero__actions {
+    margin-top: auto;
+    width: 100%;
+  }
+  .hero__meta {
+    display: none;
+  }
+  .hero__scroll {
+    bottom: 12px;
+  }
+  .hero__scroll span:last-child {
+    display: none;
+  }
+  .hero__scroll-line {
+    height: 30px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__title {
+    font-size: clamp(42px, 13.4vw, 64px);
+  }
+  .hero__actions {
+    flex-direction: column;
+  }
+  .hero__actions .btn {
+    width: 100%;
+  }
+  .hw:nth-child(2) {
+    padding-left: 0.5em;
+  }
+  .hw:nth-child(3) {
+    padding-left: 1.3em;
+  }
+}
+
+/* Низкие экраны ноутбука: всё должно поместиться без прокрутки */
+@media (min-aspect-ratio: 5/6) and (max-height: 720px) {
+  .hero__content {
+    padding-bottom: 56px;
+  }
+  .hero__meta {
+    bottom: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-line::after {
+    animation: none !important;
+    transform: none;
+  }
+}

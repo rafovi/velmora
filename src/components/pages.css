@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Страницы «Про ресторан» и «Шеф і команда»
+   ========================================================================== */
+
+/* --- История ------------------------------------------------------------- */
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px clamp(40px, 6vw, 120px);
+  align-items: center;
+}
+.story__txt {
+  display: grid;
+  gap: 26px;
+}
+.story__big {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 2.2vw, 2.25rem);
+  line-height: 1.35;
+}
+.story__ph {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+}
+@media (max-width: 899px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story__ph {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* --- Паста по шагам ------------------------------------------------------ */
+
+.pasta {
+  background: var(--cocoa);
+  border-block: 1px solid var(--line);
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 40px clamp(16px, 2vw, 28px);
+}
+.step {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+/* лесенка: каждый следующий шаг чуть ниже */
+.step:nth-child(2) { margin-top: 40px; }
+.step:nth-child(3) { margin-top: 80px; }
+.step:nth-child(4) { margin-top: 40px; }
+.step__ph {
+  aspect-ratio: 3 / 4;
+}
+.step__n {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--gold);
+}
+.step__t {
+  margin: 4px 0 8px;
+  font-size: 1.6rem;
+}
+.step__d {
+  font-size: 14px;
+  color: var(--milk-2);
+}
+@media (max-width: 1099px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .step {
+    margin-top: 0 !important;
+  }
+}
+@media (max-width: 699px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .step:last-child {
+    grid-column: 1 / -1;
+  }
+  .step:last-child .step__ph {
+    aspect-ratio: 16 / 10;
+  }
+  .step__t {
+    font-size: 1.35rem;
+  }
+}
+
+/* --- Продукт ------------------------------------------------------------- */
+
+.produce__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+.produce__item {
+  display: grid;
+  gap: 14px;
+}
+.produce__ph {
+  aspect-ratio: 4 / 5;
+  margin-bottom: 8px;
+}
+.produce__ph--low {
+  margin-top: clamp(40px, 7vw, 120px);
+}
+.produce__d {
+  max-width: 28em;
+  font-size: 14px;
+}
+@media (max-width: 899px) {
+  .produce__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .produce__ph {
+    aspect-ratio: 4 / 3;
+  }
+  .produce__ph--low {
+    margin-top: 0;
+  }
+}
+
+/* --- Вино ---------------------------------------------------------------- */
+
+.wine {
+  background: var(--cocoa);
+  border-block: 1px solid var(--line);
+}
+.wine__in {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px clamp(40px, 6vw, 120px);
+  align-items: center;
+}
+.wine__ph {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+}
+.wine__txt {
+  display: grid;
+  gap: 26px;
+}
+.wine__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.wine__list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+}
+.wine__list li::before {
+  content: "·";
+  margin-right: 14px;
+  color: var(--gold);
+}
+@media (max-width: 899px) {
+  .wine__in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wine__ph {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* --- Залы ---------------------------------------------------------------- */
+
+.halls__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 72px) clamp(20px, 3vw, 48px);
+}
+.hall {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.hall:nth-child(even) {
+  margin-top: clamp(0px, 8vw, 120px);
+}
+.hall__ph {
+  aspect-ratio: 4 / 3;
+}
+.hall__txt {
+  display: grid;
+  gap: 6px;
+}
+.hall__seats {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--gold);
+}
+@media (max-width: 699px) {
+  .halls__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hall:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+/* --- Шеф ----------------------------------------------------------------- */
+
+.chef {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px clamp(40px, 6vw, 120px);
+  align-items: start;
+}
+.chef__ph {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  position: sticky;
+  top: calc(var(--hs, 70px) + 32px);
+}
+.chef__txt {
+  display: grid;
+  gap: 24px;
+  padding-top: clamp(0px, 4vw, 64px);
+}
+.chef__name {
+  font-style: italic;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  color: var(--gold);
+  line-height: 1.05;
+}
+.chef__quote {
+  margin: 16px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+  line-height: 1.2;
+}
+.chef__quote em {
+  font-style: italic;
+  color: var(--gold);
+}
+@media (max-width: 899px) {
+  .chef {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chef__ph {
+    position: relative;
+    top: 0;
+    aspect-ratio: 4 / 5;
+    width: 88%;
+  }
+}
+
+.hands {
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr 1fr;
+  gap: clamp(16px, 2vw, 32px);
+  align-items: start;
+  padding-bottom: clamp(40px, 6vw, 100px);
+}
+.hands__ph {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+}
+.hands__ph--1 {
+  aspect-ratio: 3 / 4;
+  margin-top: clamp(40px, 8vw, 140px);
+}
+.hands__ph--2 {
+  aspect-ratio: 1;
+}
+@media (max-width: 699px) {
+  .hands {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hands__ph--0 {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+  .hands__ph--1 {
+    margin-top: 0;
+  }
+  .hands__ph--2 {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* --- День кухни ---------------------------------------------------------- */
+
+.day__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.day__item {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.6fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px clamp(20px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(20px, 2.6vw, 36px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.day__time {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 1;
+  color: var(--gold);
+}
+.day__txt {
+  display: grid;
+  gap: 6px;
+}
+.day__txt p {
+  color: var(--milk-2);
+  max-width: 34em;
+}
+.day__ph {
+  aspect-ratio: 16 / 10;
+  justify-self: end;
+  width: 100%;
+  max-width: 300px;
+}
+@media (max-width: 699px) {
+  .day__item {
+    grid-template-columns: minmax(0, 1fr) 38%;
+    align-items: start;
+  }
+  .day__time {
+    grid-column: 1 / -1;
+    font-size: 2.2rem;
+  }
+  .day__ph {
+    aspect-ratio: 1;
+  }
+}
+
+/* --- Команда ------------------------------------------------------------- */
+
+.team {
+  background: var(--cocoa);
+  border-block: 1px solid var(--line);
+}
+.team__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 72px) clamp(20px, 3vw, 40px);
+}
+.member {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.member:nth-child(3n + 2) {
+  margin-top: clamp(0px, 6vw, 96px);
+}
+.member__ph {
+  aspect-ratio: 4 / 5;
+}
+.member__role {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--gold);
+}
+.member__name {
+  margin: 2px 0 8px;
+  font-size: clamp(1.6rem, 2vw, 2rem);
+}
+@media (max-width: 1099px) {
+  .team__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .member:nth-child(3n + 2) {
+    margin-top: 0;
+  }
+  .member:nth-child(even) {
+    margin-top: 48px;
+  }
+}
+@media (max-width: 599px) {
+  .team__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .member:nth-child(even) {
+    margin-top: 0;
+  }
+}

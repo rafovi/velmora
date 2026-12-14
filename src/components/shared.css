@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Появление при прокрутке, шторки фото, общие блоки страниц
+   ========================================================================== */
+
+/* --- Появление (только при включённом JS и без reduced-motion) ----------- */
+
+.js [data-rv="up"]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(26px);
+}
+.js [data-rv="fade"]:not(.is-in) {
+  opacity: 0;
+}
+[data-rv="up"],
+[data-rv="fade"] {
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1.1s var(--ease);
+  transition-delay: calc(var(--d, 0) * 1s);
+}
+
+/* Строки заголовка: маска + запас под хвосты букв (у, р, д) и Й */
+.ln {
+  display: block;
+  overflow: clip;
+  padding: 0.06em 0.08em 0.16em;
+  margin: -0.06em -0.08em -0.16em;
+}
+.ln > span {
+  display: inline-block;
+  transition: transform 1.15s var(--ease);
+  transition-delay: calc(var(--i, 0) * 0.11s + var(--d, 0) * 1s);
+}
+.js [data-rv="lines"]:not(.is-in) .ln > span {
+  transform: translateY(115%);
+}
+
+/* Шторка фото: тёмный слой уезжает вверх, фото чуть приближено и «оседает» */
+.shut {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shut img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.6s var(--ease);
+}
+.shut::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  background: var(--cocoa);
+  transform: translateY(-101%);
+  transition: transform 1.05s var(--ease-io);
+  pointer-events: none;
+}
+.js .shut[data-rv="shut"]:not(.is-in)::after {
+  transform: none;
+}
+.js .shut[data-rv="shut"]:not(.is-in) img {
+  transform: scale(1.14);
+}
+.shut.rv-done::after {
+  display: none;
+}
+
+/* Подпись шефа — проявляется слева направо (встречный сдвиг двух слоёв) */
+.sign {
+  display: inline-block;
+  overflow: clip;
+  padding: 0.1em 0.2em 0.25em 0;
+}
+.sign > span {
+  display: inline-block;
+  transition: transform 1.6s var(--ease-io);
+}
+.sign > span > span {
+  display: inline-block;
+  transition: transform 1.6s var(--ease-io);
+}
+.js .sign:not(.is-in) > span {
+  transform: translateX(-101%);
+}
+.js .sign:not(.is-in) > span > span {
+  transform: translateX(101%);
+}
+
+/* Мягкий тёплый свет в тёмных секциях: проявляется один раз и дальше статичен */
+.glow {
+  position: relative;
+}
+.glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 55% at 72% 40%, rgba(184, 155, 101, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+.glow.is-in::before,
+html:not(.js) .glow::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-rv]:not(.is-in),
+  .js [data-rv] .ln > span,
+  .js .sign > span,
+  .js .sign > span > span,
+  .js .shut img {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .js .shut::after {
+    display: none;
+  }
+}
+
+/* --- Секции --------------------------------------------------------------- */
+
+.sec {
+  padding-block: clamp(88px, 11vw, 170px);
+}
+.sec--tight {
+  padding-block: clamp(64px, 7vw, 110px);
+}
+.sec__head {
+  display: grid;
+  gap: 22px;
+  margin-bottom: clamp(44px, 6vw, 88px);
+}
+.sec__head--split {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 64px;
+}
+.sec__head--split .eyebrow {
+  grid-column: 1 / -1;
+}
+@media (max-width: 899px) {
+  .sec__head--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Шапка внутренней страницы ------------------------------------------- */
+
+.phead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 40px clamp(32px, 5vw, 96px);
+  padding-top: calc(var(--header-h) + clamp(48px, 7vw, 110px));
+  padding-bottom: clamp(56px, 7vw, 110px);
+}
+.phead--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+.phead__txt {
+  display: grid;
+  gap: 26px;
+  align-content: end;
+}
+.phead__title {
+  font-size: clamp(3rem, 7vw, 7.6rem);
+}
+.phead__ph {
+  aspect-ratio: 4 / 5;
+  max-height: 72vh;
+  border-radius: 2px;
+}
+@media (max-width: 899px) {
+  .phead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .phead__ph {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+}
+
+/* --- Призыв к брони ------------------------------------------------------- */
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  background: var(--cocoa);
+  border-top: 1px solid var(--line);
+}
+.cta__ph {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+}
+.cta__ph::before {
+  /* растушёвка фото в тёмный фон слева */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, var(--cocoa) 0%, rgba(33, 30, 25, 0.82) 22%, rgba(33, 30, 25, 0.35) 60%, rgba(33, 30, 25, 0.15) 100%);
+}
+/* свет поверх фото — без шва на границе фото */
+.cta.glow::before {
+  z-index: 1;
+}
+.cta__in {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(96px, 12vw, 180px);
+}
+.cta__txt {
+  display: grid;
+  gap: 26px;
+  max-width: 640px;
+}
+.cta__title {
+  font-size: clamp(2.8rem, 6vw, 6rem);
+}
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 34px;
+}
+@media (max-width: 899px) {
+  .cta__ph {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+  .cta__ph::before {
+    background: linear-gradient(0deg, var(--cocoa) 0%, rgba(33, 30, 25, 0.2) 55%, transparent 100%);
+  }
+  .cta__in {
+    padding-top: 8px;
+  }
+}
+
+/* --- Пометка «демо» ------------------------------------------------------- */
+
+.demo-note {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 4px;
+  background: rgba(184, 155, 101, 0.06);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--milk-2);
+}
+.demo-note b {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* --- Стрелки-кнопки (лента вкладок, галерея) ------------------------------ */
+
+.arrow-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--milk);
+  background: rgba(20, 19, 16, 0.72);
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    opacity 0.3s;
+}
+.arrow-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.arrow-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Чип-переключатель (фильтры меню, «будь-який стіл») ------------------ */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 40px;
+  font-size: 13px;
+  color: var(--milk-2);
+  white-space: nowrap;
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    background-color 0.3s;
+}
+.chip:hover {
+  border-color: var(--gold);
+  color: var(--milk);
+}
+.chip__box {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--milk-3);
+  border-radius: 3px;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.chip[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: rgba(184, 155, 101, 0.1);
+  color: var(--milk);
+}
+.chip[aria-pressed="true"] .chip__box {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.chip[aria-pressed="true"] .chip__box::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--ink);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
